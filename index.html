@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alien Invasion Arcade</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="cabinet-wrapper">
+        <img src="assets/Background/Background.png" alt="Arcade Cabinet" class="bg-img">
+
+        <div id="screen-area">
+            <div class="scanlines"></div>
+            
+            <div id="ui-layer" style="display: none;">
+                <div class="score-box">SCORE <span id="score-val">0000</span></div>
+                <div class="lives-box">LIVES <span id="lives-val">3</span></div>
+            </div>
+            
+            <canvas id="gameCanvas" width="1000" height="720"></canvas>
+        </div>
+
+        <div class="control-overlay">
+            <div id="visual-stick" class="touch-zone joystick-zone"></div>
+            <div id="visual-btn" class="touch-zone button-zone"></div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>

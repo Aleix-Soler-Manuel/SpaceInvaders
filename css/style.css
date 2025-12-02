@@ -1,0 +1,134 @@
+/* Fuente personalizada */
+@font-face {
+    font-family: 'GamerFont';
+    src: url('../assets/fuentes/Viper.ttf') format('truetype'); 
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'GamerFont', 'Courier New', monospace;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #050505; 
+    color: white;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-font-smoothing: none; 
+}
+
+/* --- MUEBLE ARCADE --- */
+.cabinet-wrapper {
+    position: relative;
+    height: 100vh;     
+    width: auto;
+    aspect-ratio: 1600 / 2688; 
+    box-shadow: 0 0 80px rgba(0, 255, 255, 0.1); 
+}
+
+.bg-img {
+    display: block;
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+/* --- PANTALLA CRT --- */
+#screen-area {
+    position: absolute;
+    left: 11.5%;
+    top: 46.5%; 
+    width: 77%; 
+    height: 31.5%; 
+    background-color: #000;
+    overflow: hidden;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.9);
+    container-type: size;
+}
+
+.scanlines {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.2) 50%,
+        rgba(0,0,0,0.2)
+    );
+    background-size: 100% 4px; 
+    z-index: 50; 
+    pointer-events: none; 
+    opacity: 0.6;
+    animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.6; }
+    50% { opacity: 0.65; }
+    100% { opacity: 0.6; }
+}
+
+/* --- UI --- */
+#ui-layer {
+    position: absolute;
+    top: 5%; 
+    left: 4%; 
+    right: 4%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 3cqw; 
+    letter-spacing: 2px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.score-box { 
+    color: #fff;
+    text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #0ff;
+}
+
+.lives-box { 
+    color: #fff; 
+    text-shadow: 0 0 5px #f0f, 0 0 10px #f0f, 0 0 20px #f0f;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated; 
+}
+
+/* --- CONTROLES --- */
+.control-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 22%;
+    display: flex;
+    z-index: 100; 
+}
+
+.touch-zone {
+    height: 100%;
+    cursor: pointer;
+}
+
+.joystick-zone { width: 50%; }
+.button-zone { width: 50%; }
+
+@media (min-aspect-ratio: 1600/2688) {
+    .cabinet-wrapper { height: 100vh; width: auto; }
+}
+@media (max-aspect-ratio: 1600/2688) {
+    .cabinet-wrapper { width: 100vw; height: auto; }
+    .bg-img { width: 100%; height: auto; }
+}
